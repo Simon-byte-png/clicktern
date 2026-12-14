@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-13",
+  "courses": [
+    {
+      "id": "workbuddy-basics",
+      "revision": 2,
+      "file": "workbuddy-basics.json",
+      "sha256": "5b31fe80b2476044d8dce09959e2183a4bc22a2842b5a44073875583a93f89fd"
+    },
+    {
+      "id": "workbuddy-assistants",
+      "revision": 3,
+      "file": "workbuddy-assistants.json",
+      "sha256": "f9996f91f2332d870f84a2cb658b67a0ad858ee15bed3e4b9ce7603564657c2e"
+    },
+    {
+      "id": "workbuddy-tools",
+      "revision": 2,
+      "file": "workbuddy-tools.json",
+      "sha256": "7a608d5361cae3368cb955dadf97cfc61697d17d07b20f045fb0e6c74b5956c2"
+    },
+    {
+      "id": "workbuddy-schedules-library",
+      "revision": 2,
+      "file": "workbuddy-schedules-library.json",
+      "sha256": "4608a519c6348d163015873364718001b2c5ba7ee3dee1c924f330668b23ded4"
+    },
+    {
+      "id": "workbuddy-discover",
+      "revision": 2,
+      "file": "workbuddy-discover.json",
+      "sha256": "5cf836054faca24a7d80a48f7232d475db9d0bf9bf6c0f25418e59fe9efe5838"
+    }
+  ]
+}

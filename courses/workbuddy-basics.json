@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 2,
+  "revision": 2,
+  "id": "workbuddy-basics",
+  "title": "第一课 · 用好聊天框",
+  "summary": "建分组、换工作区，亲手打开 @ 和 /，找到附件、模式和权限入口。",
+  "bundleID": "com.tencent.workbuddy.mac",
+  "appPath": "/Applications/WorkBuddy.app",
+  "windowTitle": "WorkBuddy",
+  "testedVersion": "按 WorkBuddy 5.13.1 中文版控件编写",
+  "conversationFromStep": 10,
+  "conversationMarker": {},
+  "steps": [
+    {
+      "title": "从空白任务开始",
+      "instruction": "在 WorkBuddy 点「新建任务」。留好原来的草稿，这节课用一个空白输入框。",
+      "target": {
+        "control": "newTask",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "control": "workspacePicker"
+          }
+        },
+        {
+          "kind": "emptyComposer",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "enabled": true,
+            "values": [
+              "",
+              "今天帮你做些什么？@ 添加上下文，/调用技能与指令"
+            ]
+          }
+        }
+      ],
+      "alternative": "展开左侧边栏，点「新建任务」。已经在新任务页时，可以直接从这里开始。",
+      "waiting": "找到空白输入框和它下方的分组选择器后就能开始。",
+      "confirmation": "从这里开始"
+    },
+    {
+      "title": "新建一个练习分组",
+      "instruction": "点输入框下方的分组名，选「新建分组」，起个自己的名字再创建。",
+      "target": {
+        "control": "workspacePicker"
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "control": "workspacePicker"
+          }
+        }
+      ],
+      "requiresObservation": true,
+      "practiceAction": "selectGroup",
+      "alternative": "例如叫「日常练习」。WorkBuddy 会为它新建同名文件夹；创建完成后，输入框下方会显示这个名字。",
+      "waiting": "等你建好分组，并在输入框下方看到刚取的名字。"
+    },
+    {
+      "title": "把已有文件夹选为工作区",
+      "instruction": "再点分组名，选「选择本地文件夹」，在弹窗里选另一个练习文件夹并确认。",
+      "target": {
+        "control": "workspacePicker"
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "control": "workspacePicker"
+          }
+        }
+      ],
+      "requiresObservation": true,
+      "practiceAction": "selectFolder",
+      "alternative": "有些版本写作「打开本地文件夹」。选一个与刚才分组不同名的文件夹，空文件夹也行。这个任务之后可以从这里取资料。",
+      "waiting": "选好后，输入框下方会换成你选的文件夹名。"
+    },
+    {
+      "title": "用 @ 找任务要参考的资料",
+      "instruction": "点空白输入框，亲手输入半角 @，看看可以引用哪些文件或助理。",
+      "target": {
+        "control": "composer",
+        "enabled": true
+      },
+      "after": [
+        {
+          "kind": "exists",
+          "selector": {
+            "control": "composer",
+            "enabled": true
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "domClasses": [
+              "cr-trigger-search-panel",
+              "cr-trigger-search-panel__item",
+              "cr-trigger-search-panel__empty",
+              "cr-trigger-search-panel__scroll",
+              "cr-trigger-search-panel__group-title"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "domClasses": [
+                  "cr-trigger-search-panel--compact"
+                ]
+              },
+              {
+                "names": [
+                  "File & Folders",
+                  "选择文件和文件夹",
+                  "添加文件作为回答背景",
+                  "对话中的文件"
+                ]
+              },
+              {
+                "control": "composer",
+                "enabled": true,
+                "values": [
+                  "@"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "requiresObservation": true,
+      "alternative": "用英文输入法输入 @。要让它参考工作区的某份资料，可以在菜单里搜文件名；这一步看到菜单就够了。",
+      "waiting": "等 @ 的候选菜单出现。"
+    },
+    {
+      "title": "用 / 找技能和指令",
+      "instruction": "关掉 @ 菜单，删掉刚才的 @，再亲手输入半角 /。看看有哪些技能和指令。",
+      "target": {
+        "control": "composer",
+        "enabled": true
+      },
+      "after": [
+        {
+          "kind": "exists",
+          "selector": {
+            "control": "composer",
+            "enabled": true
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "domClasses": [
+              "cr-trigger-search-panel",
+              "cr-trigger-search-panel__item",
+              "cr-trigger-search-panel__empty",
+              "cr-trigger-search-panel__scroll",
+              "cr-trigger-search-panel__group-title"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "domClasses": [
+                  "cr-trigger-search-panel__group-title-label"
+                ],
+                "names": [
+                  "指令",
+                  "技能"
+                ]
+              },
+              {
+                "domClasses": [
+                  "cr-trigger-search-panel__group-title"
+                ],
+                "contains": [
+                  "指令"
+                ]
+              },
+              {
+                "control": "composer",
+                "enabled": true,
+                "values": [
+                  "/"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "absent",
+          "selector": {
+            "domClasses": [
+              "cr-trigger-search-panel--compact"
+            ]
+          }
+        }
+      ],
+      "requiresObservation": true,
+      "alternative": "点回输入框，按 Esc 关菜单，再用删除键清掉 @。切到英文输入法，在空白框里输入 /。",
+      "waiting": "等 / 的技能和指令列表出现。"
+    },
+    {
+      "title": "在指令里找目标模式",
+      "instruction": "接着在 / 后输入 goal，找到或选中「目标模式」。有明确达标条件时，可以让它持续执行。",
+      "target": {
+        "control": "composer",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "names": [
+                  "目标模式"
+                ]
+              },
+              {
+                "contains": [
+                  "目标模式",
+                  "围绕目标持续执行"
+                ]
+              },
+              {
+                "domClasses": [
+                  "cr-trigger-search-panel__item"
+                ],
+                "contains": [
+                  "goal"
+                ]
+              },
+              {
+                "control": "composer",
+                "enabled": true,
+                "values": [
+                  "/goal"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "输入 /goal 看到候选，或直接点选变成「目标模式」标签都可以继续。",
+      "waiting": "等你看到或选中「目标模式」。",
+      "optional": true,
+      "confirmation": "找到目标模式了"
+    },
+    {
+      "title": "找到上传附件的位置",
+      "instruction": "关掉候选菜单，点输入框旁的「＋」。找到「添加文件」就可以继续。",
+      "target": {
+        "domClasses": [
+          "cr-add-menu__trigger"
+        ]
+      },
+      "after": [
+        {
+          "kind": "exists",
+          "selector": {
+            "names": [
+              "添加文件"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "names": [
+              "添加文件"
+            ]
+          }
+        }
+      ],
+      "alternative": "以后要临时给这次对话一份工作区以外的资料，就从这里选文件。这次留在菜单就行。",
+      "waiting": "在「＋」菜单里找「添加文件」。",
+      "confirmation": "我找到附件入口了"
+    },
+    {
+      "title": "认识问答模式",
+      "instruction": "点「＋」打开「模式」，看看「仅问答 Ask」。只想聊思路、不直接动手改文件时可以切到它。",
+      "target": {
+        "domClasses": [
+          "cr-add-menu__trigger"
+        ]
+      },
+      "after": [
+        {
+          "kind": "exists",
+          "selector": {
+            "names": [
+              "模式"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "names": [
+                  "仅问答",
+                  "仅问答 Ask",
+                  "默认模式",
+                  "默认"
+                ]
+              },
+              {
+                "contains": [
+                  "仅问答",
+                  "当前为默认模式",
+                  "当前为问答模式"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "默认模式可直接执行任务；打开「仅问答 Ask」后只回答问题、不做文件操作。",
+      "waiting": "打开「模式」，看看里面的开关。",
+      "confirmation": "我知道去哪里切模式了"
+    },
+    {
+      "title": "查看当前模型",
+      "instruction": "点输入框右侧的模型名。看一下哪一项带勾，这个任务会用它来回答。",
+      "target": {
+        "domClasses": [
+          "cr-model-selector__trigger"
+        ]
+      },
+      "after": [
+        {
+          "kind": "exists",
+          "selector": {
+            "domClasses": [
+              "cr-model-selector__trigger"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "domClasses": [
+              "cr-model-selector__trigger--open",
+              "cr-model-selector__popover",
+              "cr-model-selector__menu",
+              "cr-model-selector__item",
+              "cr-model-selector__list"
+            ]
+          }
+        }
+      ],
+      "alternative": "窗口较窄时，模型名可能收成小图标。想换模型时在这里选；这次保留当前模型即可。",
+      "waiting": "点开模型列表，看看当前选中哪一项。",
+      "confirmation": "我看到了当前模型"
+    },
+    {
+      "title": "决定让它自己做到哪一步",
+      "instruction": "点输入框下方的权限按钮。「默认权限」会在操作超出范围时询问；「允许完全访问」会让所有任务减少确认。",
+      "target": {
+        "domClasses": [
+          "cr-permission-setting"
+        ]
+      },
+      "after": [
+        {
+          "kind": "exists",
+          "selector": {
+            "domClasses": [
+              "cr-permission-setting"
+            ]
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "domClasses": [
+                  "cr-permission-setting-popover",
+                  "cr-permission-panel",
+                  "cr-permission-panel__row"
+                ]
+              },
+              {
+                "names": [
+                  "当前模式仅可使用默认权限"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "完全访问允许直接操作电脑上的文件和运行命令。了解两档的区别就能完成本课，是否更改由你决定。",
+      "waiting": "打开权限菜单，看看现在用的是哪一档。",
+      "confirmation": "我知道当前权限的范围"
+    }
+  ],
+  "completion": {
+    "title": "会用聊天框里的工具了",
+    "instruction": "下次开始新任务，可以先选好工作区文件夹，用 @ 引用资料、用 / 调指令，再按需要切模型和模式。",
+    "evidence": "已完成分组、工作区文件夹、@ 和 / 菜单以及常用入口的练习。"
+  }
+}

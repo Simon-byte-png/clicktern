@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 2,
+  "revision": 2,
+  "id": "workbuddy-tools",
+  "title": "第三课 · 专家、技能和连接器",
+  "summary": "用你的职业、常做的事和常用的软件，各搜一次。",
+  "bundleID": "com.tencent.workbuddy.mac",
+  "appPath": "/Applications/WorkBuddy.app",
+  "windowTitle": "WorkBuddy",
+  "testedVersion": "按 WorkBuddy 5.13.1 中文版控件编写",
+  "conversationFromStep": 7,
+  "conversationMarker": {},
+  "steps": [
+    {
+      "title": "进专家、技能和连接器",
+      "instruction": "点「专家·技能·连接器」，先选「专家」。",
+      "target": {
+        "names": [
+          "专家·技能·连接器",
+          "专家中心",
+          "专家"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "names": [
+                  "我的专家",
+                  "专家中心",
+                  "全部专家"
+                ]
+              },
+              {
+                "roles": [
+                  "AXTextField",
+                  "AXTextArea",
+                  "AXComboBox",
+                  "AXSearchField"
+                ],
+                "anyOf": [
+                  {
+                    "placeholders": [
+                      "搜索专家职称或描述",
+                      "搜索专家"
+                    ]
+                  },
+                  {
+                    "names": [
+                      "搜索专家职称或描述",
+                      "搜索专家"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "左侧没有单独入口时，展开侧栏或「发现」再找。",
+      "waiting": "等专家列表打开。"
+    },
+    {
+      "title": "搜索专家",
+      "instruction": "用职业或领域词搜专家，比如「用户研究」。",
+      "target": {
+        "anyOf": [
+          {
+            "roles": [
+              "AXTextField",
+              "AXTextArea",
+              "AXComboBox",
+              "AXSearchField"
+            ],
+            "anyOf": [
+              {
+                "placeholders": [
+                  "搜索专家职称或描述",
+                  "搜索专家"
+                ]
+              },
+              {
+                "names": [
+                  "搜索专家职称或描述",
+                  "搜索专家"
+                ]
+              }
+            ]
+          },
+          {
+            "names": [
+              "专家"
+            ]
+          }
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextField",
+              "AXTextArea",
+              "AXComboBox",
+              "AXSearchField"
+            ],
+            "anyOf": [
+              {
+                "placeholders": [
+                  "搜索专家职称或描述",
+                  "搜索专家"
+                ]
+              },
+              {
+                "names": [
+                  "搜索专家职称或描述",
+                  "搜索专家"
+                ]
+              }
+            ],
+            "valueNonempty": true
+          }
+        }
+      ],
+      "alternative": "搜不到就把词放宽，比如把「交互设计师」改成「设计」。",
+      "waiting": "等你在专家搜索框里输入自己的关键词。"
+    },
+    {
+      "title": "挑一位适合的专家",
+      "instruction": "点开一个搜索结果，看看它能帮你判断什么。",
+      "target": null,
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "names": [
+              "具体能力介绍",
+              "立即召唤",
+              "专家详情",
+              "暂无详细能力介绍"
+            ]
+          }
+        }
+      ],
+      "alternative": "找每位专家的能力介绍。你选谁都可以，只要它适合自己的工作。",
+      "waiting": "等专家详情打开。",
+      "confirmation": "我选好了适合的专家",
+      "resultExample": "看这位专家的具体能力，想一个你会请它判断的问题。"
+    },
+    {
+      "title": "搜索技能",
+      "instruction": "切到「技能」，搜你常做的事，比如「分析表格」。",
+      "target": {
+        "anyOf": [
+          {
+            "roles": [
+              "AXTextField",
+              "AXTextArea",
+              "AXComboBox",
+              "AXSearchField"
+            ],
+            "anyOf": [
+              {
+                "placeholders": [
+                  "搜索技能"
+                ]
+              },
+              {
+                "names": [
+                  "搜索技能"
+                ]
+              }
+            ]
+          },
+          {
+            "names": [
+              "技能"
+            ]
+          }
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextField",
+              "AXTextArea",
+              "AXComboBox",
+              "AXSearchField"
+            ],
+            "anyOf": [
+              {
+                "placeholders": [
+                  "搜索技能"
+                ]
+              },
+              {
+                "names": [
+                  "搜索技能"
+                ]
+              }
+            ],
+            "valueNonempty": true
+          }
+        }
+      ],
+      "alternative": "先关闭专家详情返回列表，再点「技能」。用动作词能更快找到具体用法。",
+      "waiting": "等你在技能搜索框里输入自己的关键词。"
+    },
+    {
+      "title": "读技能的用法",
+      "instruction": "打开一项技能，看它要你提供什么、能给你什么结果。",
+      "target": null,
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "names": [
+              "技能详情",
+              "试试这样用",
+              "基本信息",
+              "搜索概述内容",
+              "返回技能详情"
+            ]
+          }
+        }
+      ],
+      "alternative": "详情里的概述、使用示例或基本信息可以帮助判断。想用时再安装。",
+      "waiting": "等技能详情打开。",
+      "confirmation": "我知道这项技能怎么用",
+      "resultExample": "用自己的话说清楚这项技能的输入材料和用途。"
+    },
+    {
+      "title": "搜索连接器",
+      "instruction": "切到「连接器」，搜你平时存资料的软件，例如「腾讯文档」。",
+      "target": {
+        "anyOf": [
+          {
+            "roles": [
+              "AXTextField",
+              "AXTextArea",
+              "AXComboBox",
+              "AXSearchField"
+            ],
+            "anyOf": [
+              {
+                "placeholders": [
+                  "搜索连接器"
+                ]
+              },
+              {
+                "names": [
+                  "搜索连接器"
+                ]
+              }
+            ]
+          },
+          {
+            "names": [
+              "连接器"
+            ]
+          }
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextField",
+              "AXTextArea",
+              "AXComboBox",
+              "AXSearchField"
+            ],
+            "anyOf": [
+              {
+                "placeholders": [
+                  "搜索连接器"
+                ]
+              },
+              {
+                "names": [
+                  "搜索连接器"
+                ]
+              }
+            ],
+            "valueNonempty": true
+          }
+        }
+      ],
+      "alternative": "从技能详情返回后点「连接器」。没有该服务时换一个自己用过的产品名。",
+      "waiting": "等你在连接器搜索框里输入自己的关键词。"
+    },
+    {
+      "title": "看连接器能做什么",
+      "instruction": "打开一项连接器的详情，看看它能访问哪些工具。",
+      "target": {
+        "names": [
+          "详情",
+          "管理"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "names": [
+              "连接器详情",
+              "工具列表",
+              "部分功能可用",
+              "已连接 · 部分功能可用"
+            ]
+          }
+        }
+      ],
+      "alternative": "查看工具列表和当前连接状态。如果只想了解用途，看到这里就够了。需要接入账户时，再自行授权。",
+      "waiting": "等连接器详情或工具列表打开。",
+      "confirmation": "我核对了用途和连接状态",
+      "resultExample": "核对工具列表和连接状态，再决定这项工作是否需要它。"
+    }
+  ],
+  "completion": {
+    "title": "三种工具都找过了",
+    "instruction": "下次找专家用职业词，找技能用动作词，找连接器用服务名。",
+    "evidence": "可以回到选课页，或重新练习。"
+  }
+}

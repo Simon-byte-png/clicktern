@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clicktern · 打开 WorkBuddy，零遮挡跟着练</title>
+  <meta name="description" content="Clicktern 是基于 macOS 原生辅助功能接口的 MIT 开源实景引导引擎，内置五门 WorkBuddy 5.13.1 交互实操课。面板停靠在窗口右侧外部 0 挡路，窗口内仅留 4px 穿透绿框，纯本地运行。">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Clicktern 首页">
+        <span class="brand-icon">
+          <img src="assets/favicon.png" alt="" width="22" height="22">
+        </span>
+        <span>Clicktern</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#stage">实机演示</a>
+        <a href="#screenshots">原生界面</a>
+        <a href="#courses">五门课</a>
+        <a href="#install">安装说明</a>
+        <a href="#privacy">隐私与边界</a>
+        <a href="https://github.com/Simon-byte-png/clicktern" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-cta" href="downloads/Clicktern-1.0.0-macOS-arm64.zip" download>下载 v1.0.0</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + WorkBuddy 5.13.1 & Clicktern Live Interactive Stage -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <h1>打开 WorkBuddy，<br>零遮挡跟着练。</h1>
+          <p class="hero-lead">
+            引导面板停靠在真实窗口右侧外部，窗口内只留一个可点击穿透的 4px 绿框。亲手点完五门常用操作，支持声明式 JSON 课程热更新，纯本地运行，MIT 开源。
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="downloads/Clicktern-1.0.0-macOS-arm64.zip" download id="hero-download">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>下载 macOS 版</span>
+            </a>
+            <a class="btn-secondary" href="https://github.com/Simon-byte-png/clicktern" target="_blank" rel="noopener">GitHub 开源仓库</a>
+            <a class="btn-secondary" href="#install">首次安装指引</a>
+          </div>
+          <p class="hero-meta">
+            v1.0.0 · MIT 开源版 · Apple 芯片 Mac（M1–M4） · macOS 14+ · 921 KB · 需先安装中文版 WorkBuddy
+          </p>
+        </div>
+
+        <!-- Live Interactive macOS Stage using genuine WorkBuddy 5.13.1 + Clicktern captures -->
+        <div class="stage-wrap" id="stage">
+          <div class="macos-desktop">
+            <div class="macos-menubar" aria-hidden="true">
+              <div class="menubar-left">
+                <span class="apple-mark"></span>
+                <strong>WorkBuddy</strong>
+                <span>文件</span>
+                <span>编辑</span>
+                <span>视图</span>
+                <span>窗口</span>
+              </div>
+              <div class="menubar-right">
+                <span class="menubar-pill">
+                  <span class="status-dot"></span>
+                  Clicktern 1.0.0
+                </span>
+                <span>14:20</span>
+              </div>
+            </div>
+
+            <div class="desktop-canvas" id="desktop-canvas">
+              <!-- Real WorkBuddy 5.13.1 Window -->
+              <div class="wb-window">
+                <div class="wb-titlebar" aria-hidden="true">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-yellow"></span>
+                  <span class="dot dot-green"></span>
+                  <span class="wb-win-label">WorkBuddy 5.13.1</span>
+                </div>
+                <div class="wb-viewport">
+                  <img
+                    src="assets/workbuddy-513-clean.webp"
+                    alt="WorkBuddy 5.13.1 主界面实机截屏"
+                    width="1840"
+                    height="1120"
+                  >
+                  <!-- Click-through green target outline (NSColor.systemGreen) -->
+                  <div class="wb-focus-ring" id="wb-focus-ring" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <!-- Side-docked Clicktern Native SwiftUI Companion Panel -->
+              <div class="ck-float-col">
+                <div class="ck-real-frame">
+                  <img
+                    id="ck-live-img"
+                    src="assets/v060-step3-folder.png"
+                    alt="Clicktern 原生教学侧栏：第 3 / 10 步"
+                    width="640"
+                    height="198"
+                  >
+                </div>
+                <div class="ck-live-bar">
+                  <span class="ck-live-status" id="ck-live-status">检测到工作区切换后自动进入下一步</span>
+                  <button type="button" class="ck-live-next" id="ck-live-next">下一步 →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- macOS Segmented Control + Inline Autoplay Toggle -->
+          <div class="stage-controls">
+            <div class="stage-switcher" role="tablist" aria-label="切换 Clicktern 实机状态">
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-scene="home">选课首页</button>
+              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-scene="folder">第 3 步 · 换工作区</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-scene="at">第 4 步 · 输入 @</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-scene="slash">第 5 步 · 输入 /</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-scene="preview">预览下一步</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-scene="help">遇到问题</button>
+            </div>
+            <button type="button" class="autoplay-btn" id="autoplay-btn" aria-pressed="false">
+              自动轮播
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formal Native Clicktern Interface Gallery -->
+    <section class="slice slice-gray" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <h2>原生 macOS 界面</h2>
+          <p>SwiftUI 与 AppKit 原生构建，面板稳停在目标窗口外侧，不挡按钮、不抢焦点。</p>
+        </div>
+
+        <div class="ui-grid">
+          <figure class="ui-card">
+            <button type="button" class="ui-stage" data-lightbox-src="assets/v060-home.png" data-lightbox-caption="Clicktern 选课首页：直接从五门 WorkBuddy 实操课中选择目标">
+              <img class="ui-capture" src="assets/v060-home.png" alt="Clicktern 选课首页原生界面截图" width="640" height="394" loading="lazy">
+              <span class="zoom-badge">点击放大</span>
+            </button>
+            <figcaption class="ui-caption">
+              <strong>选课首页</strong>
+              <span>打开后直接从五门课程中任选一门，点「开始练习」即自动停靠到 WorkBuddy 窗口右侧外部。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ui-card">
+            <button type="button" class="ui-stage" data-lightbox-src="assets/v060-preview.png" data-lightbox-caption="Clicktern 预览模式：可提前查看后续步骤，随时点「回到实操」接回进度">
+              <img class="ui-capture" src="assets/v060-preview.png" alt="Clicktern 预览模式原生界面截图" width="640" height="270" loading="lazy">
+              <span class="zoom-badge">点击放大</span>
+            </button>
+            <figcaption class="ui-caption">
+              <strong>单步提示与预览模式</strong>
+              <span>每步只呈现一句清晰动作；想提前看整条流程可进入预览态，点「回到实操」立刻接回进度。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ui-card">
+            <button type="button" class="ui-stage" data-lightbox-src="assets/v060-help.png" data-lightbox-caption="Clicktern 遇到问题面板：原地展开重新定位、跳过步骤、暂停练习与排查信息">
+              <img class="ui-capture ui-capture-tall" src="assets/v060-help.png" alt="Clicktern 遇到问题面板原生界面截图" width="640" height="636" loading="lazy">
+              <span class="zoom-badge">点击放大</span>
+            </button>
+            <figcaption class="ui-caption">
+              <strong>卡住时原地求助</strong>
+              <span>找不到控件或切去其他软件时点「遇到问题」，可一键回到右侧停靠、跳过当前步骤或暂停练习。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ui-card">
+            <button type="button" class="ui-stage" data-lightbox-src="assets/v060-help-example.png" data-lightbox-caption="Clicktern 操作示例展开态：直接在面板中查看替代操作方法">
+              <img class="ui-capture ui-capture-tall" src="assets/v060-help-example.png" alt="Clicktern 操作示例展开态原生界面截图" width="640" height="756" loading="lazy">
+              <span class="zoom-badge">点击放大</span>
+            </button>
+            <figcaption class="ui-caption">
+              <strong>内置操作示例</strong>
+              <span>在面板内直接查看替代做法与注意要点，不用跳去浏览器翻长文档。</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Pillars -->
+    <section class="slice slice-white" id="how">
+      <div class="container">
+        <div class="section-head">
+          <h2>外侧停靠，不挡路、好维护</h2>
+          <p>把高频操作直接在真实软件里练熟，目标软件改版也能热更新课程规则。</p>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <line x1="15" y1="4" x2="15" y2="20"/>
+              </svg>
+            </div>
+            <h3>右侧外部停靠，0 挡路</h3>
+            <p>
+              面板稳停在 WorkBuddy 窗口右侧外部（宽屏时自动轻柔让位），窗口内只保留 4px 可点击穿透绿框，不挡侧栏、不遮 <code>@</code> / <code>/</code> 下拉菜单。
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 3l14 9-6.5 1.8L10 21 5 3z"/>
+              </svg>
+            </div>
+            <h3>读到真实变化才推进</h3>
+            <p>
+              切换本地文件夹、打开 <code>@</code> 和 <code>/</code> 菜单、切仅问答模式——通过 macOS 辅助功能实时确认界面变化才跳步；卡住时随时可跳过或暂停，每门课独立存进度。
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+            </div>
+            <h3>声明式 JSON 热更新，纯本地运行</h3>
+            <p>
+              课程全部是纯 JSON 规则，点「检查课程更新」即可拉取 SHA-256 校验后的新课包，无需重装或重授权限。无 API Key、无后台上传，MIT 开源。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Five Courses Grouped List -->
+    <section class="slice slice-gray" id="courses">
+      <div class="container">
+        <div class="section-head">
+          <h2>五门课，挑用得上的先练</h2>
+          <p>装好就能在首页单独选课，共 39 步（适配 WorkBuddy 5.13.1 中文版），每门课都可以随时暂停和重练。</p>
+        </div>
+
+        <div class="course-group" role="list">
+          <div class="course-item is-open" role="listitem">
+            <button type="button" class="course-trigger" aria-expanded="true">
+              <span class="course-num">01</span>
+              <span class="course-title">用好聊天框</span>
+              <span class="course-count">10 步</span>
+              <span class="course-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="course-panel">
+              <p>从空白任务开始，亲手新建练习分组、切换本地文件夹工作区；分别打开 <code>@</code> 引用菜单和 <code>/</code> 技能指令菜单；认出附件入口，并了解目标模式 <code>/goal</code>、仅问答 Ask、模型切换与访问权限的区别。</p>
+            </div>
+          </div>
+
+          <div class="course-item" role="listitem">
+            <button type="button" class="course-trigger" aria-expanded="false">
+              <span class="course-num">02</span>
+              <span class="course-title">助理</span>
+              <span class="course-count">4 步</span>
+              <span class="course-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="course-panel" hidden>
+              <p>进入专属的本地助理对话页，打开助理配置，浏览微信、QQ、飞书、钉钉与企微同步等手机远程派活渠道，并了解自动截断上下文时间设置。</p>
+            </div>
+          </div>
+
+          <div class="course-item" role="listitem">
+            <button type="button" class="course-trigger" aria-expanded="false">
+              <span class="course-num">03</span>
+              <span class="course-title">专家、技能和连接器</span>
+              <span class="course-count">7 步</span>
+              <span class="course-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="course-panel" hidden>
+              <p>拿一件手头工作实际搜三遍：按职业找「专家」、按动词找「技能」、按平时存资料的服务名找「连接器」，看清每项需要什么材料、能交付什么结果。</p>
+            </div>
+          </div>
+
+          <div class="course-item" role="listitem">
+            <button type="button" class="course-trigger" aria-expanded="false">
+              <span class="course-num">04</span>
+              <span class="course-title">定时任务和资料库</span>
+              <span class="course-count">11 步</span>
+              <span class="course-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="course-panel" hidden>
+              <p>往资料库上传一份练习记录并按文件名搜回添加到任务；新建一次定时周报任务，配置资料来源、周期、推送渠道，并学会在「运行记录」里核对实跑结果。</p>
+            </div>
+          </div>
+
+          <div class="course-item" role="listitem">
+            <button type="button" class="course-trigger" aria-expanded="false">
+              <span class="course-num">05</span>
+              <span class="course-title">发现与新建应用</span>
+              <span class="course-count">7 步</span>
+              <span class="course-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="course-panel" hidden>
+              <p>去「灵感」社区按工作关键词找成品预览，再进入「应用·网站」亲手生成一个小工具，并在实时预览里点通至少一项交互。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & First-Run Guide -->
+    <section class="slice slice-white" id="install">
+      <div class="container">
+        <div class="section-head">
+          <h2>下载与安装</h2>
+          <p>当前为 v1.0.0（MIT 开源版），尚未经 Apple 公证，首次打开按下面三步放行。</p>
+        </div>
+
+        <div class="installer-card">
+          <div class="installer-main">
+            <div class="installer-identity">
+              <div class="installer-icon">
+                <img src="assets/favicon.png" alt="" width="40" height="40">
+              </div>
+              <div>
+                <h3>Clicktern v1.0.0 · WorkBuddy 五课开源版</h3>
+                <p class="installer-specs">
+                  Apple 芯片 Mac（M1 / M2 / M3 / M4） · macOS 14.0 及以上 · 压缩包 921 KB
+                </p>
+              </div>
+            </div>
+            <div class="installer-actions">
+              <a class="btn-primary" href="downloads/Clicktern-1.0.0-macOS-arm64.zip" download>
+                下载安装包（ZIP）
+              </a>
+              <a class="btn-secondary" href="https://github.com/Simon-byte-png/clicktern/releases/tag/v1.0.0" target="_blank" rel="noopener">
+                GitHub Releases
+              </a>
+            </div>
+          </div>
+          <div class="checksum-row">
+            <span class="checksum-label">SHA-256</span>
+            <code id="sha256-code">7a44019f919a65bb9600cd741c88df8b2af2eb164d3cc4b11a8de7efdbde8af6</code>
+            <button type="button" class="copy-btn-light" data-copy-target="sha256-code">复制</button>
+          </div>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">1</span>
+            <h3>解压并打开安装向导</h3>
+            <p>
+              双击下载好的 ZIP 解压。<strong>右键点击</strong>里面的「安装 Clicktern.pkg」并选择「打开」。若提示“无法验证开发者”，先点「好」，再到「系统设置 → 隐私与安全性」底部点「仍要打开」。
+            </p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-num">2</span>
+            <h3>装好后授权辅助功能</h3>
+            <p>
+              安装向导会自动清理旧版残留权限。打开 Clicktern 和中文版 WorkBuddy，按提示在「辅助功能」勾选一次即可；若开关已开却识别不到，点面板里的「重置权限记录」。之后在首页点「检查课程更新」可直接热更新课程，无需重装或重授权限。
+            </p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-num">3</span>
+            <h3>或用终端一行放行</h3>
+            <p>
+              安装完成后，也可直接在终端执行下面这行命令解除隔离标记，直接从「应用程序」打开：
+            </p>
+            <div class="terminal-box">
+              <div class="terminal-bar" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="terminal-body">
+                <code id="xattr-cmd">xattr -dr com.apple.quarantine "/Applications/Clicktern.app"</code>
+                <button type="button" class="copy-btn-dark" data-copy-target="xattr-cmd">复制</button>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Privacy & Boundaries -->
+    <section class="slice slice-gray" id="privacy">
+      <div class="container">
+        <div class="section-head">
+          <h2>隐私、数据与边界</h2>
+          <p>所有界面识别都在你自己的 Mac 上完成，没有后台上传。</p>
+        </div>
+
+        <div class="privacy-grid">
+          <div class="privacy-card">
+            <h3>Clicktern 会读到什么</h3>
+            <p>
+              开启辅助功能权限后，Clicktern 只在本机读取目标 WorkBuddy 窗口里的控件位置与可见文本，用于停靠面板、绘制绿框和判断当前步骤。你可以随时暂停，或在系统设置中撤回权限。
+            </p>
+          </div>
+          <div class="privacy-card">
+            <h3>本机存了哪些文件</h3>
+            <p>
+              练习进度保存在 <code>~/Library/Application Support/LibreOfficeCoach/Exercises/</code>（历史兼容目录名）。分组名和文件夹选择只在内存中比较，不写入记录。卸载时退出程序并移到废纸篓即可。
+            </p>
+          </div>
+          <div class="privacy-card">
+            <h3>适用边界与开源反馈</h3>
+            <p>
+              在 WorkBuddy 内发送消息、上传文件或生成应用会按 WorkBuddy 自身规则消耗你的账号额度。遇到识别不准或想适配新版控件，欢迎前往 <a href="https://github.com/Simon-byte-png/clicktern/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈或提交课程 JSON PR。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Clicktern</strong> · MIT 开源的 macOS 软件实景引导引擎，与腾讯及 WorkBuddy 官方无隶属关系。</p>
+      <p class="footer-links">
+        <a href="downloads/Clicktern-1.0.0-macOS-arm64.zip" download>下载 v1.0.0</a>
+        <span>·</span>
+        <a href="downloads/Clicktern-1.0.0-macOS-arm64.sha256" download>SHA-256 文件</a>
+        <span>·</span>
+        <a href="https://github.com/Simon-byte-png/clicktern" target="_blank" rel="noopener">GitHub 源码</a>
+        <span>·</span>
+        <a href="https://github.com/Simon-byte-png/clicktern/releases/tag/v1.0.0" target="_blank" rel="noopener">Releases</a>
+        <span>·</span>
+        <a href="https://github.com/Simon-byte-png/clicktern/issues" target="_blank" rel="noopener">问题反馈</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- macOS Quick Look Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <figure class="lightbox-sheet">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="关闭预览">✕</button>
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

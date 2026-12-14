@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 2,
+  "revision": 2,
+  "id": "workbuddy-schedules-library",
+  "title": "第四课 · 定时任务和资料库",
+  "summary": "找回存过的资料，安排周报，再看运行和推送结果。",
+  "bundleID": "com.tencent.workbuddy.mac",
+  "appPath": "/Applications/WorkBuddy.app",
+  "windowTitle": "WorkBuddy",
+  "testedVersion": "按 WorkBuddy 5.13.1 中文版控件编写",
+  "conversationFromStep": 11,
+  "conversationMarker": {},
+  "steps": [
+    {
+      "title": "看看资料库里有什么",
+      "instruction": "点「资料库」，先找文件列表和搜索入口。",
+      "target": {
+        "names": [
+          "资料库"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "roles": [
+                  "AXTextField",
+                  "AXTextArea",
+                  "AXComboBox",
+                  "AXSearchField"
+                ],
+                "anyOf": [
+                  {
+                    "placeholders": [
+                      "搜索文件名",
+                      "搜索文件",
+                      "搜索文件...",
+                      "搜索文件或文件夹...",
+                      "搜索文档"
+                    ]
+                  },
+                  {
+                    "names": [
+                      "搜索文件名",
+                      "搜索文件",
+                      "搜索文件...",
+                      "搜索文件或文件夹...",
+                      "搜索文档"
+                    ]
+                  }
+                ]
+              },
+              {
+                "names": [
+                  "从本地上传",
+                  "我的资料",
+                  "Agent 文档",
+                  "资料库功能尚未开通",
+                  "开通资料库"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "资料库里的文件可以跨任务复用。若账号提示尚未开通，可以继续了解定时任务。",
+      "waiting": "等资料库或开通提示打开。"
+    },
+    {
+      "title": "从本地上传练习资料",
+      "instruction": "手边有合适的练习文件？点「从本地上传」，选中文件，等上传成功。已有资料可以跳过。",
+      "target": {
+        "names": [
+          "从本地上传",
+          "上传文件",
+          "上传"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "contains": [
+                  "已成功上传",
+                  "到我的资料库"
+                ]
+              },
+              {
+                "contains": [
+                  "已上传",
+                  "个文件"
+                ]
+              },
+              {
+                "contains": [
+                  "个文件上传完成"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "从资料库的上传菜单选择本地文件。只选愿意存到这个账号的材料；上传失败可重试，或直接用已有资料。",
+      "waiting": "等 WorkBuddy 显示上传成功。",
+      "confirmation": "我的练习文件上传成功了",
+      "resultExample": "核对成功提示或文件名。只打开选文件窗口还没上传。",
+      "optional": true
+    },
+    {
+      "title": "找回一份资料",
+      "instruction": "回到资料库的文件列表，用文件名搜回刚上传或以前存过的一份资料。",
+      "target": {
+        "roles": [
+          "AXTextField",
+          "AXTextArea",
+          "AXComboBox",
+          "AXSearchField"
+        ],
+        "anyOf": [
+          {
+            "placeholders": [
+              "搜索文件名",
+              "搜索文件",
+              "搜索文件...",
+              "搜索文件或文件夹...",
+              "搜索文档"
+            ]
+          },
+          {
+            "names": [
+              "搜索文件名",
+              "搜索文件",
+              "搜索文件...",
+              "搜索文件或文件夹...",
+              "搜索文档"
+            ]
+          }
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextField",
+              "AXTextArea",
+              "AXComboBox",
+              "AXSearchField"
+            ],
+            "anyOf": [
+              {
+                "placeholders": [
+                  "搜索文件名",
+                  "搜索文件",
+                  "搜索文件...",
+                  "搜索文件或文件夹...",
+                  "搜索文档"
+                ]
+              },
+              {
+                "names": [
+                  "搜索文件名",
+                  "搜索文件",
+                  "搜索文件...",
+                  "搜索文件或文件夹...",
+                  "搜索文档"
+                ]
+              }
+            ],
+            "valueNonempty": true
+          }
+        }
+      ],
+      "alternative": "只使用你愿意放入资料库的文件。上传后按文件名搜索；账号尚未开通时可跳过资料库练习。",
+      "waiting": "等你在资料库里输入文件名，再核对列表里的结果。",
+      "confirmation": "我找到了这份文件",
+      "resultExample": "核对搜索结果里的文件名；无匹配时换一个词再找。",
+      "optional": true
+    },
+    {
+      "title": "把资料带进任务",
+      "instruction": "选中找到的文件，点「添加到任务」，在输入区核对文件名。",
+      "target": {
+        "names": [
+          "添加到任务"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "enabled": true
+          }
+        },
+        {
+          "kind": "absent",
+          "selector": {
+            "anyOf": [
+              {
+                "roles": [
+                  "AXTextField",
+                  "AXTextArea",
+                  "AXComboBox",
+                  "AXSearchField"
+                ],
+                "anyOf": [
+                  {
+                    "placeholders": [
+                      "搜索文件名",
+                      "搜索文件",
+                      "搜索文件...",
+                      "搜索文件或文件夹...",
+                      "搜索文档"
+                    ]
+                  },
+                  {
+                    "names": [
+                      "搜索文件名",
+                      "搜索文件",
+                      "搜索文件...",
+                      "搜索文件或文件夹...",
+                      "搜索文档"
+                    ]
+                  }
+                ]
+              },
+              {
+                "names": [
+                  "从本地上传",
+                  "我的资料",
+                  "Agent 文档",
+                  "资料库功能尚未开通",
+                  "开通资料库"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "「添加到任务」也可能在文件的更多菜单里。看到文件出现在任务输入区就可以停下。",
+      "waiting": "等文件被带入任务输入区。",
+      "confirmation": "任务里出现了这份资料",
+      "resultExample": "确认任务里显示了你刚刚找回的文件。",
+      "optional": true
+    },
+    {
+      "title": "进定时任务",
+      "instruction": "去「定时任务」，找「新建」和「运行记录」。",
+      "target": {
+        "names": [
+          "定时任务"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "names": [
+              "运行记录",
+              "定时任务模板",
+              "新建定时任务"
+            ]
+          }
+        }
+      ],
+      "alternative": "侧栏没有显示时，先展开侧栏或「发现」。任务列表管计划，运行记录用来看实际执行情况。",
+      "waiting": "等定时任务页打开。"
+    },
+    {
+      "title": "打开真正的调度表单",
+      "instruction": "点「新建」，给这份任务起名，例如「我的周报」。",
+      "target": {
+        "names": [
+          "新建",
+          "新建定时任务"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "roles": [
+                  "AXTextField",
+                  "AXTextArea",
+                  "AXComboBox",
+                  "AXSearchField"
+                ],
+                "anyOf": [
+                  {
+                    "placeholders": [
+                      "输入任务名称"
+                    ]
+                  },
+                  {
+                    "names": [
+                      "输入任务名称"
+                    ]
+                  }
+                ]
+              },
+              {
+                "names": [
+                  "新建定时任务",
+                  "编辑定时任务"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextField",
+              "AXTextArea",
+              "AXComboBox",
+              "AXSearchField"
+            ],
+            "anyOf": [
+              {
+                "placeholders": [
+                  "输入任务名称"
+                ]
+              },
+              {
+                "names": [
+                  "输入任务名称"
+                ]
+              }
+            ],
+            "valueNonempty": true
+          }
+        }
+      ],
+      "alternative": "首次进入也可选每周工作周报模板。找到名称框，自己给计划起名。",
+      "waiting": "等任务名称填好。"
+    },
+    {
+      "title": "设好资料、周期和时间",
+      "instruction": "选资料所在的工作区，写明从哪些记录写摘要。把重复周期和时间设为你需要的值。",
+      "target": {
+        "names": [
+          "重复",
+          "执行频率"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "roles": [
+                  "AXTextField",
+                  "AXTextArea",
+                  "AXComboBox",
+                  "AXSearchField"
+                ],
+                "anyOf": [
+                  {
+                    "placeholders": [
+                      "输入任务名称"
+                    ]
+                  },
+                  {
+                    "names": [
+                      "输入任务名称"
+                    ]
+                  }
+                ]
+              },
+              {
+                "names": [
+                  "新建定时任务",
+                  "编辑定时任务"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "names": [
+              "重复",
+              "执行频率"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "names": [
+              "时间",
+              "执行时间"
+            ]
+          }
+        }
+      ],
+      "alternative": "想每天更新本周摘要，就选每天早上 9 点；只要正式周报，可以改成每周五。若要手机推送，再看表单里的渠道和连接状态。",
+      "waiting": "等你核对资料来源、重复周期和时间。",
+      "confirmation": "来源、周期和时间都对",
+      "resultExample": "核对资料所在的工作区、执行周期与时间，再决定是否启用。"
+    },
+    {
+      "title": "让计划生效",
+      "instruction": "想真的定时执行，确认保存；回到任务卡，核对这条计划的下一次运行时间。",
+      "target": {
+        "names": [
+          "确定",
+          "保存"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "names": [
+              "运行记录",
+              "定时任务模板",
+              "新建定时任务"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "contains": [
+                  "下一次运行"
+                ]
+              },
+              {
+                "names": [
+                  "暂停任务",
+                  "任务已启动"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXTextField",
+              "AXTextArea",
+              "AXComboBox",
+              "AXSearchField"
+            ],
+            "anyOf": [
+              {
+                "placeholders": [
+                  "输入任务名称"
+                ]
+              },
+              {
+                "names": [
+                  "输入任务名称"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "本地任务执行时，电脑和 WorkBuddy 都要保持运行。只练设置可以跳过此步，再关闭表单。需要时可在任务卡暂停。",
+      "waiting": "等你保存计划，并在列表里找到自己刚建的那一条。",
+      "confirmation": "我的计划已启用，时间正确",
+      "resultExample": "核对自己那条任务的名称、启用状态和下次时间。",
+      "optional": true
+    },
+    {
+      "title": "找到每次执行的记录",
+      "instruction": "回到列表，点「运行记录」，找状态和时间。",
+      "target": {
+        "names": [
+          "运行记录",
+          "查看运行记录"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "names": [
+              "全部状态",
+              "全部任务",
+              "运行时间",
+              "任务类型",
+              "暂无运行记录"
+            ]
+          }
+        }
+      ],
+      "alternative": "如果刚才没有保存，先取消或关闭表单。没有运行过时记录可以为空；需要试跑时再点任务卡上的「立即运行」。",
+      "waiting": "等运行记录页打开。"
+    },
+    {
+      "title": "核对实跑结果",
+      "instruction": "真的运行过时，打开自己这次的记录，看看状态和产物。",
+      "target": {
+        "names": [
+          "打开任务",
+          "查看运行记录"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "names": [
+                  "运行明细",
+                  "制品",
+                  "摘要",
+                  "历史会话文件缺失或不可回放，以下为定时任务结果摘要。"
+                ]
+              },
+              {
+                "contains": [
+                  "运行记录 ("
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "没有运行就跳过。立即运行会实际执行任务，使用 WorkBuddy 额度。只凭任务卡或计划时间不能证明已经跑过。",
+      "waiting": "等你看见自己这次运行的实际结果。",
+      "confirmation": "我看到了这次的执行结果",
+      "resultExample": "核对本次运行状态，以及是否产出了预期的摘要。",
+      "optional": true
+    },
+    {
+      "title": "核对手机推送",
+      "instruction": "如果选了推送，去实际接收的渠道找这次的消息。",
+      "target": null,
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "names": [
+                  "运行记录",
+                  "定时任务模板",
+                  "新建定时任务"
+                ]
+              },
+              {
+                "names": [
+                  "全部状态",
+                  "全部任务",
+                  "运行时间",
+                  "任务类型",
+                  "暂无运行记录"
+                ]
+              },
+              {
+                "names": [
+                  "运行明细",
+                  "制品",
+                  "摘要"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "本地计划要推到企业微信，需要已配置支持推送的机器人。没绑定、没运行或还没收到时，选跳过。",
+      "waiting": "等你亲自在接收端核对。",
+      "confirmation": "我在接收端看到了消息",
+      "resultExample": "只在看到这次周报消息后确认。",
+      "optional": true
+    }
+  ],
+  "completion": {
+    "title": "周报练习已结束",
+    "instruction": "下次查资料到资料库，查任务有没有执行到运行记录。",
+    "evidence": "可以回到选课页，或重新练习。"
+  }
+}
