@@ -1,0 +1,20 @@
+{
+  "productName": "Clicktern · WorkBuddy 实操课",
+  "version": "1.0.0",
+  "build": "16",
+  "publisher": "",
+  "supportURL": "",
+  "testedWorkBuddyVersions": [
+    "5.11.3",
+    "5.13.1"
+  ],
+  "pilotWorkBuddyVersions": ["5.12.2"],
+  "channel": "candidate",
+  "minimumMacOS": "14.0",
+  "architectures": [
+    "arm64"
+  ],
+  "courseIDs": [
+    "workbuddy-first-task"
+  ]
+}

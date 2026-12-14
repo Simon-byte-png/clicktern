@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "id": "workbuddy-advanced-versioned-delivery",
+  "title": "WorkBuddy 进阶 · 有版本的文件交付",
+  "summary": "交付初稿，追加事实后生成修订版，打开两个文件核对内容和统计口径。",
+  "bundleID": "com.tencent.workbuddy.mac",
+  "appPath": "/Applications/WorkBuddy.app",
+  "windowTitle": "WorkBuddy",
+  "testedVersion": "目标 5.11.3，待完整浮层验收",
+  "conversationFromStep": 4,
+  "conversationMarker": {
+    "roles": [
+      "AXStaticText"
+    ],
+    "contains": [
+      "{{run}}"
+    ]
+  },
+  "steps": [
+    {
+      "title": "新建一份练习任务",
+      "instruction": "在 WorkBuddy 点「新建任务」。如果已经有空白输入框，直接继续。",
+      "target": {
+        "control": "newTask",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "newTaskPage",
+          "selector": {
+            "roles": [
+              "AXHeading"
+            ],
+            "names": [
+              "WorkBuddy, 我帮你",
+              "WorkBuddy，我帮你"
+            ]
+          }
+        },
+        {
+          "kind": "emptyComposer",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "enabled": true,
+            "values": [
+              "",
+              "今天帮你做些什么？@ 添加上下文，/调用技能与指令"
+            ]
+          }
+        }
+      ],
+      "confirmation": "从空白任务开始",
+      "alternative": "侧边栏收起时，先展开再点“新建任务”。",
+      "waiting": "先保留原来的草稿，再在 WorkBuddy 打开空白任务。",
+      "resultExample": "新任务页的输入框应该是空的。"
+    },
+    {
+      "title": "复制初稿材料",
+      "instruction": "复制初稿材料。",
+      "action": "copy",
+      "target": null,
+      "conditions": [],
+      "example": "【教学练习 {{run}}】初稿交付\n本轮输入：某虚构团队在两组共纳入18人做试点。11人完成第一项任务（摘录测试）。试点还没有正式上线，审批结果待定。没有用户满意度数据。\n按以下要求：写一页试点复盘，包含试点范围、已观测结果、待确认事项。只在当前练习任务的默认工作空间新建试点复盘-v1-{{run}}.md，给出可打开的文件入口。仅使用上述虚构记录。不要读取其他资料、改动已有文件或发送结果。无法创建文件时说明原因。",
+      "alternative": "先读下面的材料，再按气泡里的复制按钮。",
+      "waiting": "等待你复制本轮材料。"
+    },
+    {
+      "title": "粘贴初稿材料",
+      "instruction": "点 WorkBuddy 的输入框，按 ⌘V 粘贴材料。",
+      "target": {
+        "control": "composer",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】初稿交付",
+              "料、改动已有文件或发送结果。无法创建文件时说明原因。"
+            ]
+          }
+        }
+      ],
+      "alternative": "确认光标在对话输入框。粘贴后核对开头的练习编号和最后一行，再发送。",
+      "waiting": "等输入框出现本轮编号，且材料已经粘贴到最后一行。"
+    },
+    {
+      "title": "发送初稿任务",
+      "instruction": "点 WorkBuddy 的「发送」，等它回复。",
+      "target": {
+        "control": "send",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】初稿交付"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】初稿交付"
+            ]
+          }
+        }
+      ],
+      "alternative": "发送后，输入框应清空，同一对话里应能看到这轮消息。遇到登录、网络或额度提示，先处理原提示。",
+      "waiting": "等本轮消息出现在对话里。"
+    },
+    {
+      "title": "打开初稿并核对口径",
+      "instruction": "如果右侧已经打开本轮文件，直接核对内容。否则先点本轮文件入口。",
+      "resultExample": "打开本轮 v1 文件。核对18人是纳入试点的人数，11人完成了摘录测试。正式上线和审批结果仍待确认。",
+      "target": {
+        "roles": [
+          "AXLink",
+          "AXButton",
+          "AXRadioButton"
+        ],
+        "contains": [
+          "试点复盘-v1-{{run}}.md"
+        ],
+        "maxLength": 250,
+        "last": true
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXButton"
+            ],
+            "names": [
+              "停止"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXLink",
+              "AXButton",
+              "AXRadioButton"
+            ],
+            "contains": [
+              "试点复盘-v1-{{run}}.md"
+            ],
+            "maxLength": 250,
+            "last": true
+          }
+        }
+      ],
+      "confirmation": "核对无误，继续",
+      "alternative": "在右侧“产物”或“工作空间文件”里找带本轮编号的 v1。只出现文件名时，追问实际文件入口。",
+      "waiting": "等本轮 v1 文件入口出现。看到入口后打开文件核对。"
+    },
+    {
+      "title": "复制修订材料",
+      "instruction": "复制修订材料。",
+      "action": "copy",
+      "target": null,
+      "conditions": [],
+      "example": "【教学练习 {{run}}】修订交付\n本轮输入：新增一条记录：11 位完成摘录测试的人中，有 7 位完成第二项依据核对。18 人仍是试点纳入人数。上线和审批状态没有更新。\n按以下要求：只读取本任务的试点复盘-v1-{{run}}.md，保留原文件并新建试点复盘-v2-{{run}}.md。明确写出第二项是 7/11，并用一行变化说明列出新增的事实。给出 v2 的文件入口，不改 v1，不读取其他文件，不发送结果。",
+      "alternative": "先读下面的材料，再按气泡里的复制按钮。",
+      "waiting": "等待你复制本轮材料。"
+    },
+    {
+      "title": "粘贴修订材料",
+      "instruction": "在同一条对话里按 ⌘V 粘贴新要求。",
+      "target": {
+        "control": "composer",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】修订交付",
+              "的文件入口，不改 v1，不读取其他文件，不发送结果。"
+            ]
+          }
+        }
+      ],
+      "alternative": "确认光标在对话输入框。粘贴后核对开头的练习编号和最后一行，再发送。",
+      "waiting": "等输入框出现本轮编号，且材料已经粘贴到最后一行。"
+    },
+    {
+      "title": "发送修订任务",
+      "instruction": "点 WorkBuddy 的「发送」，等它回复。",
+      "target": {
+        "control": "send",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】修订交付"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】修订交付"
+            ]
+          }
+        }
+      ],
+      "alternative": "发送后，输入框应清空，同一对话里应能看到这轮消息。遇到登录、网络或额度提示，先处理原提示。",
+      "waiting": "等本轮消息出现在对话里。"
+    },
+    {
+      "title": "打开两个版本，核对改动",
+      "instruction": "如果右侧已经打开本轮文件，直接核对内容。否则先点本轮文件入口。",
+      "resultExample": "切回 v1，确认原文还在。v2 应写清 11 人中有 7 人完成依据核对，审批仍待定。其余 4 人是否开始了第二项，材料没有说明。",
+      "target": {
+        "roles": [
+          "AXLink",
+          "AXButton",
+          "AXRadioButton"
+        ],
+        "contains": [
+          "试点复盘-v2-{{run}}.md"
+        ],
+        "maxLength": 250,
+        "last": true
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXButton"
+            ],
+            "names": [
+              "停止"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXLink",
+              "AXButton",
+              "AXRadioButton"
+            ],
+            "contains": [
+              "试点复盘-v2-{{run}}.md"
+            ],
+            "maxLength": 250,
+            "last": true
+          }
+        }
+      ],
+      "confirmation": "核对无误，完成练习",
+      "alternative": "在右侧点两个文件名来回核对。若 v2 写了“另外 4 人没开始”，先标出这句，改成“其余 4 人是否开始尚不清楚”。",
+      "waiting": "等本轮 v2 文件入口出现。两个文件的内容和版本由你核对。"
+    }
+  ],
+  "completion": {
+    "title": "进阶练习完成",
+    "instruction": "以后交付有修订的文件时，先保留初版，再核对改动范围、分子和分母。",
+    "evidence": "根据本轮记录和你的核对确认完成。"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 2,
+  "revision": 3,
+  "id": "workbuddy-assistants",
+  "title": "第二课 · 助理",
+  "summary": "认识本地助理对话页，配置手机远程渠道与上下文记忆控制。",
+  "bundleID": "com.tencent.workbuddy.mac",
+  "appPath": "/Applications/WorkBuddy.app",
+  "windowTitle": "WorkBuddy",
+  "testedVersion": "按 WorkBuddy 5.13.1 中文版控件编写",
+  "conversationFromStep": 4,
+  "conversationMarker": {},
+  "steps": [
+    {
+      "title": "进入本地助理",
+      "instruction": "点左侧「助理」，进入专属的本地助理对话页。这里会持续同步你的手机远程指令。",
+      "target": {
+        "names": [
+          "助理"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "names": [
+                  "微信小程序",
+                  "查看档案",
+                  "暂无助理。",
+                  "绑定渠道",
+                  "助理配置",
+                  "钉钉机器人集成",
+                  "定时任务企微 bot 同步"
+                ]
+              },
+              {
+                "contains": [
+                  "已连接",
+                  "自动截断上下文"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "首次使用会显示渠道绑定引导；已绑定过渠道会直接进入本地助理对话页。",
+      "waiting": "等本地助理页面打开。",
+      "confirmation": "已进入助理页"
+    },
+    {
+      "title": "打开助理设置",
+      "instruction": "点顶部「已连接」旁或左侧「助理」右侧的设置齿轮图标，打开助理配置页。",
+      "target": {
+        "names": [
+          "设置",
+          "助理配置",
+          "助理"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "names": [
+                  "钉钉机器人集成",
+                  "定时任务企微 bot 同步",
+                  "自动截断上下文时间",
+                  "连接"
+                ]
+              },
+              {
+                "contains": [
+                  "机器人集成",
+                  "接入飞书机器人",
+                  "QQ 聊天窗口",
+                  "自动截断上下文"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "在「本地助理 · 已连接：微信小程序」右侧有个齿轮图标，点它就能直接打开设置里的「助理」项。",
+      "waiting": "等设置里的助理配置页打开。",
+      "confirmation": "已打开助理设置"
+    },
+    {
+      "title": "看可接入的手机渠道",
+      "instruction": "浏览上面的渠道卡片（微信、QQ、飞书、钉钉、企微同步），选一个你最想用来远程派活的渠道。",
+      "target": null,
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "names": [
+                  "钉钉机器人集成",
+                  "定时任务企微 bot 同步",
+                  "连接",
+                  "微信小程序"
+                ]
+              },
+              {
+                "contains": [
+                  "接入飞书机器人",
+                  "QQ 聊天窗口",
+                  "机器人集成"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "这里只是查看可用渠道；真的要绑定某项时，再点对应卡片上的「连接」按引导扫码即可。",
+      "waiting": "看清有哪些远程渠道可以接入。",
+      "confirmation": "我看清可用渠道了"
+    },
+    {
+      "title": "认识上下文与记忆控制",
+      "instruction": "往下看「自动截断上下文时间」等设置。合理设置截断时长能控制助理记忆，减少积分消耗。",
+      "target": {
+        "names": [
+          "自动截断上下文时间"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "names": [
+                  "自动截断上下文时间"
+                ]
+              },
+              {
+                "contains": [
+                  "自动截断上下文",
+                  "有效降低积分消耗"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "保持默认 6 小时通常就够用；需要随时调整再回到这里修改。",
+      "waiting": "找到「自动截断上下文时间」设置项。",
+      "confirmation": "我知道怎么控制助理记忆了",
+      "optional": true
+    }
+  ],
+  "completion": {
+    "title": "助理课已结束",
+    "instruction": "以后要管理手机远程派活渠道或助理工作目录，点「助理」旁的齿轮或文件夹图标就能直达。",
+    "evidence": "可以回到选课页，继续下一门课。"
+  }
+}

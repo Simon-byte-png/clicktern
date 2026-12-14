@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "id": "workbuddy-first-task",
+  "title": "WorkBuddy · 第一次下任务与追问",
+  "summary": "用虚构会议记录练习写清要求、发送、继续追问和核对结果。助手本地识别；发送任务会使用你的 WorkBuddy 服务与额度。",
+  "bundleID": "com.tencent.workbuddy.mac",
+  "appPath": "/Applications/WorkBuddy.app",
+  "windowTitle": "WorkBuddy",
+  "testedVersion": "5.9.3",
+  "conversationFromStep": 3,
+  "conversationMarker": {
+    "roles": [
+      "AXStaticText"
+    ],
+    "contains": [
+      "{{run}}"
+    ]
+  },
+  "steps": [
+    {
+      "title": "打开一个新任务",
+      "instruction": "点击 WorkBuddy 左侧“新建任务”。练习只用虚构材料，不需要选个人文件。",
+      "target": {
+        "names": [
+          "新建任务"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "contains": [
+              "WorkBuddy, 我帮你"
+            ]
+          }
+        }
+      ],
+      "alternative": "展开左侧边栏，再点击“新建任务”。不要打开已有任务。",
+      "waiting": "等待新任务首页。"
+    },
+    {
+      "title": "把任务说完整",
+      "instruction": "点击输入框，写清材料、目标、输出格式和约束。可点下面“复制示例”，再粘贴进绿色框。",
+      "target": {
+        "roles": [
+          "AXTextArea",
+          "AXTextField"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "{{run}}",
+              "800",
+              "待办清单",
+              "不补编"
+            ]
+          }
+        }
+      ],
+      "example": "【教学练习 {{run}}】请仅在对话中整理下面的虚构会议记录，不调用工具，不访问文件、网络或连接器。\n记录：周一讨论社区读书会。小林负责海报，周三前完成；小周负责报名表，周四前完成。活动预算800元，场地还没确定。\n请按“已确定事项、待办清单、待确认问题”三个标题输出，待办写清负责人和截止时间，不补编未提供的信息。",
+      "alternative": "先复制示例，点击 WorkBuddy 输入框，再按 ⌘V。这段材料完全虚构。",
+      "waiting": "示例包含本次练习编号 {{run}}，用来区分不同对话。"
+    },
+    {
+      "title": "发送第一条任务",
+      "instruction": "点击 WorkBuddy 的“发送”按钮。发送后等它完成，不需要反复点击。",
+      "target": {
+        "names": [
+          "发送"
+        ],
+        "roles": [
+          "AXButton"
+        ],
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "{{run}}"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText"
+            ],
+            "contains": [
+              "{{run}}"
+            ]
+          }
+        }
+      ],
+      "alternative": "先确认任务文字还在输入框，再点右下角的发送箭头。若发送失败，保留文字并查看 WorkBuddy 的报错。",
+      "waiting": "只有任务进入对话、离开输入框，才进入下一步。"
+    },
+    {
+      "title": "核对纪要里的事实",
+      "instruction": "看待办清单：小林—海报—周三，小周—报名表—周四；预算800元，场地未定。核对后点“我核对过纪要了”。",
+      "target": {
+        "names": [
+          "待办清单"
+        ],
+        "roles": [
+          "AXStaticText"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "names": [
+              "停止"
+            ],
+            "roles": [
+              "AXButton"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "names": [
+              "已确定事项"
+            ],
+            "roles": [
+              "AXStaticText"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "names": [
+              "待办清单"
+            ],
+            "roles": [
+              "AXStaticText"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "names": [
+              "待确认问题"
+            ],
+            "roles": [
+              "AXStaticText"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "names": [
+              "点赞"
+            ],
+            "roles": [
+              "AXButton"
+            ]
+          }
+        }
+      ],
+      "confirmation": "我核对过纪要了",
+      "alternative": "如果还显示“停止”，说明仍在生成。生成完成后逐项对照原记录；若有遗漏，直接追问补齐，正确后再确认。",
+      "waiting": "等待生成结束和三个栏目。看不到栏目时可向上滚动本次对话。"
+    },
+    {
+      "title": "继续说出修改要求",
+      "instruction": "在同一个对话里，让它改成80字以内的群公告，并保留关键事实。可复制下面的追问示例。",
+      "target": {
+        "roles": [
+          "AXTextArea",
+          "AXTextField"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "80字以内",
+              "场地待定",
+              "800"
+            ]
+          }
+        }
+      ],
+      "example": "请把刚才的内容改成一段80字以内的群公告。必须保留小林、周三、小周、周四、800元和“场地待定”。只给公告正文，不添加未提供的信息，不使用任何工具。",
+      "alternative": "不用新建任务。点击底部输入框，粘贴追问；这次说明“改成什么”和“必须保留什么”。",
+      "waiting": "等待你把修改要求写进当前对话。"
+    },
+    {
+      "title": "发送这次追问",
+      "instruction": "点击“发送”，等待它在原任务基础上修改。",
+      "target": {
+        "names": [
+          "发送"
+        ],
+        "roles": [
+          "AXButton"
+        ],
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "80字以内"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText"
+            ],
+            "contains": [
+              "请把刚才",
+              "80字以内",
+              "场地待定"
+            ]
+          }
+        }
+      ],
+      "alternative": "追问不需要重新粘贴全部会议记录；在当前对话发送即可。",
+      "waiting": "发送失败或仍在输入时保留这一步。"
+    },
+    {
+      "title": "核对公告，完成练习",
+      "instruction": "检查公告是否在80字以内，并保留两位负责人、周三和周四、800元，以及“场地待定”；还要自己看有没有编造内容。确认后完成练习。",
+      "target": {
+        "roles": [
+          "AXStaticText",
+          "AXTextBlock"
+        ],
+        "contains": [
+          "小林",
+          "周三",
+          "小周",
+          "周四",
+          "800",
+          "场地待定"
+        ],
+        "excludes": [
+          "请把刚才",
+          "【教学练习",
+          "必须保留"
+        ],
+        "maxLength": 80,
+        "last": true
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "names": [
+              "停止"
+            ],
+            "roles": [
+              "AXButton"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText",
+              "AXTextBlock"
+            ],
+            "contains": [
+              "小林",
+              "周三",
+              "小周",
+              "周四",
+              "800",
+              "场地待定"
+            ],
+            "excludes": [
+              "请把刚才",
+              "【教学练习",
+              "必须保留"
+            ],
+            "maxLength": 80,
+            "last": true
+          }
+        }
+      ],
+      "confirmation": "核对无误，完成练习",
+      "alternative": "若内容不符合要求，可继续在底部追问修正。助手只检查是否出现关键文字，事实和表达仍需要你确认。",
+      "waiting": "等待短公告和关键文字出现。不会把你的追问原文误算成 AI 的答案。"
+    }
+  ]
+}

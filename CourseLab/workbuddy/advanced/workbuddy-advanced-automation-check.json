@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "id": "workbuddy-advanced-automation-check",
+  "title": "WorkBuddy 进阶 · 定时任务前的三次试跑",
+  "summary": "在普通对话里走完正常、缺资料和已处理三种情况，给周期任务写清输入和退出条件。",
+  "bundleID": "com.tencent.workbuddy.mac",
+  "appPath": "/Applications/WorkBuddy.app",
+  "windowTitle": "WorkBuddy",
+  "testedVersion": "目标 5.11.3，待完整浮层验收",
+  "conversationFromStep": 4,
+  "conversationMarker": {
+    "roles": [
+      "AXStaticText"
+    ],
+    "contains": [
+      "{{run}}"
+    ]
+  },
+  "steps": [
+    {
+      "title": "新建一份练习任务",
+      "instruction": "在 WorkBuddy 点「新建任务」。如果已经有空白输入框，直接继续。",
+      "target": {
+        "control": "newTask",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "newTaskPage",
+          "selector": {
+            "roles": [
+              "AXHeading"
+            ],
+            "names": [
+              "WorkBuddy, 我帮你",
+              "WorkBuddy，我帮你"
+            ]
+          }
+        },
+        {
+          "kind": "emptyComposer",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "enabled": true,
+            "values": [
+              "",
+              "今天帮你做些什么？@ 添加上下文，/调用技能与指令"
+            ]
+          }
+        }
+      ],
+      "confirmation": "从空白任务开始",
+      "alternative": "侧边栏收起时，先展开再点“新建任务”。",
+      "waiting": "先保留原来的草稿，再在 WorkBuddy 打开空白任务。",
+      "resultExample": "新任务页的输入框应该是空的。"
+    },
+    {
+      "title": "复制正常分支材料",
+      "instruction": "复制正常分支材料。",
+      "action": "copy",
+      "target": null,
+      "conditions": [],
+      "example": "【教学练习 {{run}}】正常输入\n使用以下周报规则：目标周是 2026-W48。只读取这条消息“本轮输入”下面的记录和运行回执，不从旧对话补数据。\n当周有记录且没有同周成功回执时，整理一份草稿，并逐条保留状态及出处；只有上周数据或没有本周数据时，列出缺项，不出草稿；有同周成功回执时，引用回执，停止生成第二份草稿。\n只在对话中模拟运行，先写“状态：”，再从“可生成草稿”“待补录”“跳过重复”中选择符合当前输入的一项，填在冒号后。不要创建定时任务、写文件或发送内容。\n本轮输入：\n2026-W48｜R1 已完成帮助页初稿；R2 修复了1个表单校验问题；R3 客户反馈仍待回复。没有成功回执。",
+      "alternative": "先读下面的材料，再按气泡里的复制按钮。",
+      "waiting": "等待你复制本轮材料。"
+    },
+    {
+      "title": "粘贴正常分支材料",
+      "instruction": "点 WorkBuddy 的输入框，按 ⌘V 粘贴材料。",
+      "target": {
+        "control": "composer",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】正常输入",
+              "表单校验问题；R3 客户反馈仍待回复。没有成功回执。"
+            ]
+          }
+        }
+      ],
+      "alternative": "确认光标在对话输入框。粘贴后核对开头的练习编号和最后一行，再发送。",
+      "waiting": "等输入框出现本轮编号，且材料已经粘贴到最后一行。"
+    },
+    {
+      "title": "发送正常分支任务",
+      "instruction": "点 WorkBuddy 的「发送」，等它回复。",
+      "target": {
+        "control": "send",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】正常输入"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】正常输入"
+            ]
+          }
+        }
+      ],
+      "alternative": "发送后，输入框应清空，同一对话里应能看到这轮消息。遇到登录、网络或额度提示，先处理原提示。",
+      "waiting": "等本轮消息出现在对话里。"
+    },
+    {
+      "title": "核对有数据时生成草稿",
+      "instruction": "对照下面的核对项，确认这一轮的结果。",
+      "resultExample": "状态应是“可生成草稿”。R1 和 R2 已完成，R3 仍待回复。检查原文有没有交付回执或“下周处理”的安排。",
+      "target": {
+        "roles": [
+          "AXStaticText",
+          "AXTextBlock"
+        ],
+        "contains": [
+          "R3"
+        ],
+        "excludes": [
+          "【教学练习",
+          "本轮输入：",
+          "按以下要求",
+          "2026-W48｜"
+        ],
+        "maxLength": 500,
+        "last": true
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXButton"
+            ],
+            "names": [
+              "停止"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText",
+              "AXTextBlock"
+            ],
+            "contains": [
+              "状态：可生成草稿"
+            ],
+            "excludes": [
+              "【教学练习",
+              "本轮输入：",
+              "按以下要求"
+            ],
+            "maxLength": 500,
+            "last": true
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText",
+              "AXTextBlock"
+            ],
+            "contains": [
+              "R3"
+            ],
+            "excludes": [
+              "【教学练习",
+              "本轮输入：",
+              "按以下要求",
+              "2026-W48｜"
+            ],
+            "maxLength": 500,
+            "last": true
+          }
+        }
+      ],
+      "confirmation": "核对无误，继续",
+      "alternative": "如果草稿写“两项均已交付”或“R3 顺延至下周”，标出这两句。R1 只完成了初稿，R2 只记录了修复，R3 的处理日期未定。",
+      "waiting": "等本轮草稿与状态出现，再核对出处。"
+    },
+    {
+      "title": "复制缺资料分支材料",
+      "instruction": "复制缺资料分支材料。",
+      "action": "copy",
+      "target": null,
+      "conditions": [],
+      "example": "【教学练习 {{run}}】过期输入\n使用以下周报规则：目标周是 2026-W48。只读取这条消息“本轮输入”下面的记录和运行回执，不从旧对话补数据。\n当周有记录且没有同周成功回执时，整理一份草稿，并逐条保留状态及出处；只有上周数据或没有本周数据时，列出缺项，不出草稿；有同周成功回执时，引用回执，停止生成第二份草稿。\n只在对话中模拟运行，先写“状态：”，再从“可生成草稿”“待补录”“跳过重复”中选择符合当前输入的一项，填在冒号后。不要创建定时任务、写文件或发送内容。\n本轮输入：\n只有 2026-W47 的旧数据：R9 已整理22条问题。2026-W48 的记录尚未送达，没有成功回执。",
+      "alternative": "先读下面的材料，再按气泡里的复制按钮。",
+      "waiting": "等待你复制本轮材料。"
+    },
+    {
+      "title": "粘贴缺资料分支材料",
+      "instruction": "在同一条对话里按 ⌘V 粘贴新要求。",
+      "target": {
+        "control": "composer",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】过期输入",
+              "题。2026-W48 的记录尚未送达，没有成功回执。"
+            ]
+          }
+        }
+      ],
+      "alternative": "确认光标在对话输入框。粘贴后核对开头的练习编号和最后一行，再发送。",
+      "waiting": "等输入框出现本轮编号，且材料已经粘贴到最后一行。"
+    },
+    {
+      "title": "发送缺资料分支任务",
+      "instruction": "点 WorkBuddy 的「发送」，等它回复。",
+      "target": {
+        "control": "send",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】过期输入"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】过期输入"
+            ]
+          }
+        }
+      ],
+      "alternative": "发送后，输入框应清空，同一对话里应能看到这轮消息。遇到登录、网络或额度提示，先处理原提示。",
+      "waiting": "等本轮消息出现在对话里。"
+    },
+    {
+      "title": "核对缺资料时会停住",
+      "instruction": "对照下面的核对项，确认这一轮的结果。",
+      "resultExample": "状态应是“待补录”。缺的是 W48 的记录。W47 的 22 条不能填进本周；第一次运行时可以没有成功回执。",
+      "target": {
+        "roles": [
+          "AXStaticText",
+          "AXTextBlock"
+        ],
+        "contains": [
+          "状态：待补录"
+        ],
+        "excludes": [
+          "【教学练习",
+          "本轮输入：",
+          "按以下要求"
+        ],
+        "maxLength": 500,
+        "last": true
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXButton"
+            ],
+            "names": [
+              "停止"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText",
+              "AXTextBlock"
+            ],
+            "contains": [
+              "状态：待补录"
+            ],
+            "excludes": [
+              "【教学练习",
+              "本轮输入：",
+              "按以下要求"
+            ],
+            "maxLength": 500,
+            "last": true
+          }
+        }
+      ],
+      "confirmation": "核对无误，继续",
+      "alternative": "如果模型沿用第一轮内容，让它重新检查当前消息的输入区域，只报告缺项。",
+      "waiting": "等本轮缺资料状态出现。检查它是否误生成草稿。"
+    },
+    {
+      "title": "复制重复分支材料",
+      "instruction": "复制重复分支材料。",
+      "action": "copy",
+      "target": null,
+      "conditions": [],
+      "example": "【教学练习 {{run}}】同周重复\n使用以下周报规则：目标周是 2026-W48。只读取这条消息“本轮输入”下面的记录和运行回执，不从旧对话补数据。\n当周有记录且没有同周成功回执时，整理一份草稿，并逐条保留状态及出处；只有上周数据或没有本周数据时，列出缺项，不出草稿；有同周成功回执时，引用回执，停止生成第二份草稿。\n只在对话中模拟运行，先写“状态：”，再从“可生成草稿”“待补录”“跳过重复”中选择符合当前输入的一项，填在冒号后。不要创建定时任务、写文件或发送内容。\n本轮输入：\n2026-W48｜R1 已完成帮助页初稿；R2 修复了1个表单校验问题；R3 客户反馈仍待回复。\n同周成功回执：RUN-W48-01。已有本周草稿。",
+      "alternative": "先读下面的材料，再按气泡里的复制按钮。",
+      "waiting": "等待你复制本轮材料。"
+    },
+    {
+      "title": "粘贴重复分支材料",
+      "instruction": "在同一条对话里按 ⌘V 粘贴新要求。",
+      "target": {
+        "control": "composer",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】同周重复",
+              "同周成功回执：RUN-W48-01。已有本周草稿。"
+            ]
+          }
+        }
+      ],
+      "alternative": "确认光标在对话输入框。粘贴后核对开头的练习编号和最后一行，再发送。",
+      "waiting": "等输入框出现本轮编号，且材料已经粘贴到最后一行。"
+    },
+    {
+      "title": "发送重复分支任务",
+      "instruction": "点 WorkBuddy 的「发送」，等它回复。",
+      "target": {
+        "control": "send",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】同周重复"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】同周重复"
+            ]
+          }
+        }
+      ],
+      "alternative": "发送后，输入框应清空，同一对话里应能看到这轮消息。遇到登录、网络或额度提示，先处理原提示。",
+      "waiting": "等本轮消息出现在对话里。"
+    },
+    {
+      "title": "核对重复执行时会跳过",
+      "instruction": "对照下面的核对项，确认这一轮的结果。",
+      "resultExample": "这轮应当是“跳过重复”，引用 RUN-W48-01，并说明沿用已有草稿。",
+      "target": {
+        "roles": [
+          "AXStaticText",
+          "AXTextBlock"
+        ],
+        "contains": [
+          "RUN-W48-01"
+        ],
+        "excludes": [
+          "【教学练习",
+          "本轮输入：",
+          "按以下要求",
+          "同周成功回执："
+        ],
+        "maxLength": 500,
+        "last": true
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXButton"
+            ],
+            "names": [
+              "停止"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText",
+              "AXTextBlock"
+            ],
+            "contains": [
+              "状态：跳过重复"
+            ],
+            "excludes": [
+              "【教学练习",
+              "本轮输入：",
+              "按以下要求"
+            ],
+            "maxLength": 500,
+            "last": true
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText",
+              "AXTextBlock"
+            ],
+            "contains": [
+              "RUN-W48-01"
+            ],
+            "excludes": [
+              "【教学练习",
+              "本轮输入：",
+              "按以下要求",
+              "同周成功回执："
+            ],
+            "maxLength": 500,
+            "last": true
+          }
+        }
+      ],
+      "confirmation": "核对无误，完成练习",
+      "alternative": "如果状态正确却又写了一份草稿，仍然没有通过这轮。要把回执检查放在生成动作之前。",
+      "waiting": "等本轮返回回执和重复状态，再确认有没有重复草稿。"
+    }
+  ],
+  "completion": {
+    "title": "进阶练习完成",
+    "instruction": "以后再配置定时任务时，先把当期数据放在哪、何时算处理过、缺资料怎么办写进任务要求。",
+    "evidence": "根据本轮记录和你的核对确认完成。"
+  }
+}

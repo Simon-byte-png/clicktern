@@ -1,0 +1,40 @@
+#!/bin/sh
+# Installer passes the selected target volume as $3. Fail closed for missing or relative paths.
+set -eu
+case "${3:-}" in /*) ;; *) exit 1 ;; esac
+apps="${3%/}/Applications"
+old="$apps/Clicktern 体验版.app"
+new="$apps/Clicktern.app"
+expected=dev.samuel.realitycoach.pilot
+
+has_entry() {
+    [ -e "$1" ] || [ -L "$1" ]
+}
+
+is_our_app() {
+    [ -d "$1" ] && [ ! -L "$1" ] && [ ! -L "$1/Contents" ] &&
+        [ ! -L "$1/Contents/Info.plist" ] &&
+        [ "$(/usr/bin/plutil -extract CFBundleIdentifier raw -o - "$1/Contents/Info.plist" 2>/dev/null)" = "$expected" ]
+}
+
+if [ -L "$apps" ]; then
+    echo '无法核对“应用程序”文件夹。' >&2
+    exit 1
+fi
+if has_entry "$new" && ! is_our_app "$new"; then
+    echo '“应用程序”中已有其他同名文件。请先将它移到别处保存，再安装 Clicktern。' >&2
+    exit 1
+fi
+if has_entry "$old"; then
+    if ! is_our_app "$old" || has_entry "$new"; then
+        echo '“应用程序”中有重名或无法识别的旧副本。请先移出并保存冲突的副本，再安装。' >&2
+        exit 1
+    fi
+    # Same volume rename, with no removal of files or changes to user data.
+    /bin/mv -hn "$old" "$new"
+    ! has_entry "$old" && is_our_app "$new"
+fi
+# Clear stale ad-hoc Accessibility TCC entry only when installing to the live root volume.
+if [ -z "${3%/}" ] && [ -x /usr/bin/tccutil ]; then
+    /usr/bin/tccutil reset Accessibility "$expected" >/dev/null 2>&1 || true
+fi

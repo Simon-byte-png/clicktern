@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "id": "workbuddy-advanced-reconcile",
+  "title": "WorkBuddy 进阶 · 三份资料对账",
+  "summary": "用订单、收货和审批记录找出差异，算出可结算金额，再用补单局部更新。",
+  "bundleID": "com.tencent.workbuddy.mac",
+  "appPath": "/Applications/WorkBuddy.app",
+  "windowTitle": "WorkBuddy",
+  "testedVersion": "目标 5.11.3，待完整浮层验收",
+  "conversationFromStep": 4,
+  "conversationMarker": {
+    "roles": [
+      "AXStaticText"
+    ],
+    "contains": [
+      "{{run}}"
+    ]
+  },
+  "steps": [
+    {
+      "title": "新建一份练习任务",
+      "instruction": "在 WorkBuddy 点「新建任务」。如果已经有空白输入框，直接继续。",
+      "target": {
+        "control": "newTask",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "newTaskPage",
+          "selector": {
+            "roles": [
+              "AXHeading"
+            ],
+            "names": [
+              "WorkBuddy, 我帮你",
+              "WorkBuddy，我帮你"
+            ]
+          }
+        },
+        {
+          "kind": "emptyComposer",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "enabled": true,
+            "values": [
+              "",
+              "今天帮你做些什么？@ 添加上下文，/调用技能与指令"
+            ]
+          }
+        }
+      ],
+      "confirmation": "从空白任务开始",
+      "alternative": "侧边栏收起时，先展开再点“新建任务”。",
+      "waiting": "先保留原来的草稿，再在 WorkBuddy 打开空白任务。",
+      "resultExample": "新任务页的输入框应该是空的。"
+    },
+    {
+      "title": "复制首轮材料",
+      "instruction": "复制首轮材料。",
+      "action": "copy",
+      "target": null,
+      "conditions": [],
+      "example": "【教学练习 {{run}}】采购对账\n本轮输入：\nA｜订单：A1 P-17 8件×45元；A2 P-18 5件×84元；A3 P-19 3件×120元；A4 P-20 2件×55元。\nB｜收货：B1 P-17 8件（单号 R17）；B2 P-18 4件（单号 R18）；B3 P-19 3件（单号 R19）；B4 P-99 1件（单号 R99）；B5 是单号 R17 的重复录入。\nC｜审批：C1 已批准 P-19 改为108元/件。其余订单价格未变。政策 C2：订单收足才结算；缺单或未收足均挂起。\n按以下要求：以订单号分行核对，B5 去重，找出缺货、未到货和无对应订单的收货。每行列出结算状态和来源编号。单独写一行“首轮可结算合计：金额元”，把“金额”换成算出的整数。金额用不带千位逗号的阿拉伯数字和元。仅在对话里回答。",
+      "alternative": "先读下面的材料，再按气泡里的复制按钮。",
+      "waiting": "等待你复制本轮材料。"
+    },
+    {
+      "title": "粘贴首轮材料",
+      "instruction": "点 WorkBuddy 的输入框，按 ⌘V 粘贴材料。",
+      "target": {
+        "control": "composer",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】采购对账",
+              "金额用不带千位逗号的阿拉伯数字和元。仅在对话里回答。"
+            ]
+          }
+        }
+      ],
+      "alternative": "确认光标在对话输入框。粘贴后核对开头的练习编号和最后一行，再发送。",
+      "waiting": "等输入框出现本轮编号，且材料已经粘贴到最后一行。"
+    },
+    {
+      "title": "发送首轮任务",
+      "instruction": "点 WorkBuddy 的「发送」，等它回复。",
+      "target": {
+        "control": "send",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】采购对账"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】采购对账"
+            ]
+          }
+        }
+      ],
+      "alternative": "发送后，输入框应清空，同一对话里应能看到这轮消息。遇到登录、网络或额度提示，先处理原提示。",
+      "waiting": "等本轮消息出现在对话里。"
+    },
+    {
+      "title": "核对首轮差异与合计",
+      "instruction": "对照下面的核对项，确认这一轮的结果。",
+      "resultExample": "P-17 结360元，P-19 按 C1 结324元，合计684元。P-18 缺1件，P-20 没有收货，P-99 没有订单，三条都要列出。",
+      "target": {
+        "roles": [
+          "AXStaticText",
+          "AXTextBlock"
+        ],
+        "last": true,
+        "names": [
+          "首轮可结算合计：684元",
+          "首轮可结算合计:684元"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXButton"
+            ],
+            "names": [
+              "停止"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText",
+              "AXTextBlock"
+            ],
+            "last": true,
+            "names": [
+              "首轮可结算合计：684元",
+              "首轮可结算合计:684元"
+            ]
+          }
+        }
+      ],
+      "confirmation": "核对无误，继续",
+      "alternative": "对不上时，先回查订单号，再看 B5 是否重复、C1 是否覆盖原价。若右侧表格太宽，请 WorkBuddy 把差异改成单行文本。",
+      "waiting": "等 WorkBuddy 算出本轮合计。若格式不同，核对“首轮可结算合计”对应的金额和差异后，可在“遇到问题”里手动确认这一步。"
+    },
+    {
+      "title": "复制补单材料",
+      "instruction": "复制补单材料。",
+      "action": "copy",
+      "target": null,
+      "conditions": [],
+      "example": "【教学练习 {{run}}】补单复算\n本轮输入：D1 是 P-18 新增有效收货 1 件，单号 R18B。其他材料保持不变。\n按以下要求：在上一轮对账上只更新受 D1 影响的行，解释新增金额，保留其他未解决差异和原有依据。单独写一行“补单后可结算合计：金额元”，把“金额”换成算出的整数。金额用不带千位逗号的阿拉伯数字和元。仅在对话里回答。",
+      "alternative": "先读下面的材料，再按气泡里的复制按钮。",
+      "waiting": "等待你复制本轮材料。"
+    },
+    {
+      "title": "粘贴补单材料",
+      "instruction": "在同一条对话里按 ⌘V 粘贴新要求。",
+      "target": {
+        "control": "composer",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】补单复算",
+              "金额用不带千位逗号的阿拉伯数字和元。仅在对话里回答。"
+            ]
+          }
+        }
+      ],
+      "alternative": "确认光标在对话输入框。粘贴后核对开头的练习编号和最后一行，再发送。",
+      "waiting": "等输入框出现本轮编号，且材料已经粘贴到最后一行。"
+    },
+    {
+      "title": "发送补单任务",
+      "instruction": "点 WorkBuddy 的「发送」，等它回复。",
+      "target": {
+        "control": "send",
+        "enabled": true
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】补单复算"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText"
+            ],
+            "contains": [
+              "【教学练习 {{run}}】补单复算"
+            ]
+          }
+        }
+      ],
+      "alternative": "发送后，输入框应清空，同一对话里应能看到这轮消息。遇到登录、网络或额度提示，先处理原提示。",
+      "waiting": "等本轮消息出现在对话里。"
+    },
+    {
+      "title": "核对补单后变了什么",
+      "instruction": "对照下面的核对项，确认这一轮的结果。",
+      "resultExample": "P-18 补齐后增加420元，合计1104元。P-20、P-99 仍挂起，P-17 和 P-19 的金额不变。",
+      "target": {
+        "roles": [
+          "AXStaticText",
+          "AXTextBlock"
+        ],
+        "last": true,
+        "names": [
+          "补单后可结算合计：1104元",
+          "补单后可结算合计:1104元",
+          "补单后可结算合计：1,104元",
+          "补单后可结算合计:1,104元"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "absent",
+          "selector": {
+            "roles": [
+              "AXButton"
+            ],
+            "names": [
+              "停止"
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXStaticText",
+              "AXTextBlock"
+            ],
+            "last": true,
+            "names": [
+              "补单后可结算合计：1104元",
+              "补单后可结算合计:1104元",
+              "补单后可结算合计：1,104元",
+              "补单后可结算合计:1,104元"
+            ]
+          }
+        }
+      ],
+      "confirmation": "核对无误，完成练习",
+      "alternative": "如果它顺手关掉了 P-20 或 P-99，指出 D1 仅涉及 P-18，再核对它是否保留旧问题。",
+      "waiting": "等 WorkBuddy 算出本轮合计。若格式不同，核对“补单后可结算合计”对应的金额和差异后，可在“遇到问题”里手动确认这一步。"
+    }
+  ],
+  "completion": {
+    "title": "进阶练习完成",
+    "instruction": "换一组虚构数字再练一次。先手算可结算合计，再让 WorkBuddy 解释每条差异。",
+    "evidence": "根据本轮记录和你的核对确认完成。"
+  }
+}

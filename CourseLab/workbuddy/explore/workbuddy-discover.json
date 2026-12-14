@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 2,
+  "revision": 2,
+  "id": "workbuddy-discover",
+  "title": "第五课 · 发现与新建应用",
+  "summary": "找一个值得借鉴的案例，再做一个自己能用的小工具。",
+  "bundleID": "com.tencent.workbuddy.mac",
+  "appPath": "/Applications/WorkBuddy.app",
+  "windowTitle": "WorkBuddy",
+  "testedVersion": "按 WorkBuddy 5.13.1 中文版控件编写",
+  "conversationFromStep": 7,
+  "conversationMarker": {},
+  "steps": [
+    {
+      "title": "去灵感社区",
+      "instruction": "点「发现」，再进「灵感」。",
+      "target": {
+        "names": [
+          "灵感",
+          "灵感社区",
+          "发现",
+          "更多"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "roles": [
+                  "AXTextField",
+                  "AXTextArea",
+                  "AXComboBox",
+                  "AXSearchField"
+                ],
+                "anyOf": [
+                  {
+                    "placeholders": [
+                      "搜索灵感"
+                    ]
+                  },
+                  {
+                    "names": [
+                      "搜索灵感"
+                    ]
+                  }
+                ]
+              },
+              {
+                "names": [
+                  "灵感社区",
+                  "我的收藏"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "部分布局把「发现」写成「更多」。如果灵感已固定在侧栏，直接打开即可。",
+      "waiting": "等灵感社区打开。"
+    },
+    {
+      "title": "搜索灵感",
+      "instruction": "搜一个你感兴趣的关键词，比如「清单」或「记账」。",
+      "target": {
+        "anyOf": [
+          {
+            "roles": [
+              "AXTextField",
+              "AXTextArea",
+              "AXComboBox",
+              "AXSearchField"
+            ],
+            "anyOf": [
+              {
+                "placeholders": [
+                  "搜索灵感"
+                ]
+              },
+              {
+                "names": [
+                  "搜索灵感"
+                ]
+              }
+            ]
+          },
+          {
+            "names": [
+              "灵感"
+            ]
+          }
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextField",
+              "AXTextArea",
+              "AXComboBox",
+              "AXSearchField"
+            ],
+            "anyOf": [
+              {
+                "placeholders": [
+                  "搜索灵感"
+                ]
+              },
+              {
+                "names": [
+                  "搜索灵感"
+                ]
+              }
+            ],
+            "valueNonempty": true
+          }
+        }
+      ],
+      "alternative": "没人用这个词时，换一个更常见的主题再搜。",
+      "waiting": "等你在灵感搜索框里输入自己的关键词。"
+    },
+    {
+      "title": "先看成品",
+      "instruction": "点开一个案例，看产物预览，挑一处自己也想用的做法。",
+      "target": null,
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "names": [
+              "做同款",
+              "产物预览",
+              "最大化预览",
+              "Prompt 参考",
+              "提示词/参考"
+            ]
+          }
+        }
+      ],
+      "alternative": "可以在详情里收藏。想沿用原方案时再选「做同款」，先看会带入哪些资源。",
+      "waiting": "等案例详情打开。",
+      "confirmation": "我选好了一处想借鉴的做法",
+      "resultExample": "比如清单的勾选逻辑、卡片布局，或结果的呈现方式。"
+    },
+    {
+      "title": "找到自己的应用页",
+      "instruction": "打开「应用·网站」，找到「新建应用」。",
+      "target": {
+        "names": [
+          "应用·网站",
+          "发现",
+          "更多"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "names": [
+                  "新建应用",
+                  "将想法变成应用，一站式管理",
+                  "暂无应用",
+                  "应用排序方式",
+                  "应用列表"
+                ]
+              },
+              {
+                "roles": [
+                  "AXTextField",
+                  "AXTextArea",
+                  "AXComboBox",
+                  "AXSearchField"
+                ],
+                "anyOf": [
+                  {
+                    "placeholders": [
+                      "搜索项目名称"
+                    ]
+                  },
+                  {
+                    "names": [
+                      "搜索项目名称"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "「应用·网站」可能在发现菜单里，也可能固定在侧栏。账号没有此入口时可跳过这一段。",
+      "waiting": "等自己的应用列表打开。",
+      "optional": true
+    },
+    {
+      "title": "进入应用创作",
+      "instruction": "点「新建应用」，为小工具想一个能马上试的动作。",
+      "target": {
+        "names": [
+          "新建应用",
+          "去创建"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXTextArea",
+              "AXTextField"
+            ],
+            "enabled": true
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "roles": [
+                  "AXTextField",
+                  "AXTextArea",
+                  "AXComboBox",
+                  "AXSearchField"
+                ],
+                "contains": [
+                  "创建一个",
+                  "的应用"
+                ]
+              },
+              {
+                "names": [
+                  "发布为应用"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "absent",
+          "selector": {
+            "anyOf": [
+              {
+                "names": [
+                  "新建应用",
+                  "将想法变成应用，一站式管理",
+                  "暂无应用",
+                  "应用排序方式",
+                  "应用列表"
+                ]
+              },
+              {
+                "roles": [
+                  "AXTextField",
+                  "AXTextArea",
+                  "AXComboBox",
+                  "AXSearchField"
+                ],
+                "anyOf": [
+                  {
+                    "placeholders": [
+                      "搜索项目名称"
+                    ]
+                  },
+                  {
+                    "names": [
+                      "搜索项目名称"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "比如做一个「待办清单」，加一个「标为完成」的复选框，勾选后自动更新剩余数量。",
+      "waiting": "等 WorkBuddy 回到应用创作的输入区。",
+      "confirmation": "我已经到了创作输入区",
+      "resultExample": "确定你想给谁用，以及对方能做什么。",
+      "optional": true,
+      "after": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "names": [
+                  "新建应用",
+                  "将想法变成应用，一站式管理",
+                  "暂无应用",
+                  "应用排序方式",
+                  "应用列表"
+                ]
+              },
+              {
+                "roles": [
+                  "AXTextField",
+                  "AXTextArea",
+                  "AXComboBox",
+                  "AXSearchField"
+                ],
+                "anyOf": [
+                  {
+                    "placeholders": [
+                      "搜索项目名称"
+                    ]
+                  },
+                  {
+                    "names": [
+                      "搜索项目名称"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "生成自己的小工具",
+      "instruction": "用自己的话写清小工具的名字和一个能试的功能。愿意用 WorkBuddy 额度生成时再发送，等网页产物出现。",
+      "target": null,
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "names": [
+                  "打开网页预览 →",
+                  "打开网页预览"
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "domClasses": [
+                      "detail-main__preview-slot--browser"
+                    ],
+                    "anyOf": [
+                      {
+                        "domClasses": [
+                          "detail-main__preview-slot--active"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "roles": [
+                      "AXHeading",
+                      "AXWebArea"
+                    ],
+                    "names": [
+                      "待办清单",
+                      "访谈准备清单"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "absent",
+          "selector": {
+            "names": [
+              "做同款",
+              "产物预览",
+              "最大化预览",
+              "Prompt 参考",
+              "提示词/参考"
+            ]
+          }
+        },
+        {
+          "kind": "absent",
+          "selector": {
+            "anyOf": [
+              {
+                "names": [
+                  "新建应用",
+                  "将想法变成应用，一站式管理",
+                  "暂无应用",
+                  "应用排序方式",
+                  "应用列表"
+                ]
+              },
+              {
+                "roles": [
+                  "AXTextField",
+                  "AXTextArea",
+                  "AXComboBox",
+                  "AXSearchField"
+                ],
+                "anyOf": [
+                  {
+                    "placeholders": [
+                      "搜索项目名称"
+                    ]
+                  },
+                  {
+                    "names": [
+                      "搜索项目名称"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "比如勾选「标为完成」，剩余数就减一。未生成网页时可以跳过。",
+      "waiting": "等这次任务出现网页预览入口或打开了应用预览。",
+      "confirmation": "这次任务已经生成了我的网页",
+      "resultExample": "核对作品名，或看看网页上有没有你要求的功能。",
+      "optional": true
+    },
+    {
+      "title": "在预览里试一次",
+      "instruction": "打开刚生成的网页，亲手点一下「标为完成」或你的交互按钮，确认界面会跟着变化。",
+      "target": {
+        "names": [
+          "打开网页预览 →",
+          "打开网页预览"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "domClasses": [
+                  "detail-main__preview-slot--browser"
+                ],
+                "anyOf": [
+                  {
+                    "domClasses": [
+                      "detail-main__preview-slot--active"
+                    ]
+                  }
+                ]
+              },
+              {
+                "roles": [
+                  "AXHeading",
+                  "AXWebArea"
+                ],
+                "names": [
+                  "访谈准备清单"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXCheckBox"
+            ],
+            "names": [
+              "检查录音设备",
+              "标为完成"
+            ],
+            "values": [
+              "1",
+              "true"
+            ]
+          }
+        },
+        {
+          "kind": "absent",
+          "selector": {
+            "names": [
+              "做同款",
+              "产物预览",
+              "最大化预览",
+              "Prompt 参考",
+              "提示词/参考"
+            ]
+          }
+        },
+        {
+          "kind": "absent",
+          "selector": {
+            "anyOf": [
+              {
+                "names": [
+                  "新建应用",
+                  "将想法变成应用，一站式管理",
+                  "暂无应用",
+                  "应用排序方式",
+                  "应用列表"
+                ]
+              },
+              {
+                "roles": [
+                  "AXTextField",
+                  "AXTextArea",
+                  "AXComboBox",
+                  "AXSearchField"
+                ],
+                "anyOf": [
+                  {
+                    "placeholders": [
+                      "搜索项目名称"
+                    ]
+                  },
+                  {
+                    "names": [
+                      "搜索项目名称"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "alternative": "在预览里试一次勾选或点击，确认效果符合预期即可。",
+      "waiting": "等你从未勾选切换到已勾选，再核对剩余数。",
+      "confirmation": "勾选后，剩余数跟着变了",
+      "resultExample": "确认勾选前后的剩余数相差一项。是否公开发布，由你决定。",
+      "optional": true,
+      "after": [
+        {
+          "kind": "exists",
+          "selector": {
+            "anyOf": [
+              {
+                "domClasses": [
+                  "detail-main__preview-slot--browser"
+                ],
+                "anyOf": [
+                  {
+                    "domClasses": [
+                      "detail-main__preview-slot--active"
+                    ]
+                  }
+                ]
+              },
+              {
+                "roles": [
+                  "AXHeading",
+                  "AXWebArea"
+                ],
+                "names": [
+                  "访谈准备清单"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "exists",
+          "selector": {
+            "roles": [
+              "AXCheckBox"
+            ],
+            "names": [
+              "检查录音设备",
+              "标为完成"
+            ],
+            "values": [
+              "0",
+              "false"
+            ]
+          }
+        },
+        {
+          "kind": "absent",
+          "selector": {
+            "names": [
+              "做同款",
+              "产物预览",
+              "最大化预览",
+              "Prompt 参考",
+              "提示词/参考"
+            ]
+          }
+        },
+        {
+          "kind": "absent",
+          "selector": {
+            "anyOf": [
+              {
+                "names": [
+                  "新建应用",
+                  "将想法变成应用，一站式管理",
+                  "暂无应用",
+                  "应用排序方式",
+                  "应用列表"
+                ]
+              },
+              {
+                "roles": [
+                  "AXTextField",
+                  "AXTextArea",
+                  "AXComboBox",
+                  "AXSearchField"
+                ],
+                "anyOf": [
+                  {
+                    "placeholders": [
+                      "搜索项目名称"
+                    ]
+                  },
+                  {
+                    "names": [
+                      "搜索项目名称"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "completion": {
+    "title": "发现课已结束",
+    "instruction": "下次可以从灵感找做法，再从「应用·网站」开始自己的作品。",
+    "evidence": "可以回到选课页，或重新练习。"
+  }
+}
